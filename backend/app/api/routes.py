@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -61,7 +62,7 @@ def page(db: Session, model: Any, *, limit: int, offset: int, where: Any | None 
     if where is not None:
         stmt = stmt.where(where)
         count_stmt = count_stmt.where(where)
-    rows = db.scalars(stmt.order_by(desc(model.created_at)).limit(limit).offset(offset)).all()
+    rows: Sequence[Any] = db.scalars(stmt.order_by(desc(model.created_at)).limit(limit).offset(offset)).all()
     return Page(items=[as_dict(row) for row in rows], total=int(db.scalar(count_stmt) or 0), limit=limit, offset=offset)
 
 
