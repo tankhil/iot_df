@@ -5,6 +5,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PYTHONPATH=/workspace/backend:/workspace:/app
 
+# Temporary: apply Debian security fixes not yet in the pinned base image.
+# Remove once a Dependabot base-image bump already contains these versions.
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends --only-upgrade \
+        libpam0g libpam-modules libpam-modules-bin libpam-runtime libzstd1 zlib1g; \
+    rm -rf /var/lib/apt/lists/*
+
 WORKDIR /workspace
 ARG APP_UID=1000
 ARG APP_GID=1000

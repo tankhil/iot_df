@@ -28,6 +28,10 @@ def test_backend_dockerfile_uses_portable_non_root_user_args() -> None:
         "44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
     ) in dockerfile
     assert "apt-get upgrade" not in dockerfile
+    assert "apt-get dist-upgrade" not in dockerfile
+    assert "--only-upgrade" in dockerfile
+    assert "--no-install-recommends" in dockerfile
+    assert "rm -rf /var/lib/apt/lists/*" in dockerfile
     assert "useradd --create-home --uid 1000" not in dockerfile
     assert '--uid "${APP_UID}"' in dockerfile
     assert '--gid "${APP_GID}"' in dockerfile

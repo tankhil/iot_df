@@ -49,7 +49,7 @@ The unconditional Debian package upgrade was removed from the backend Dockerfile
 | Compose PostgreSQL | `postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74` |
 | Compose MQTT broker | `eclipse-mosquitto:2.0.22@sha256:212f89e1eaeb2c322d6441b64396e3346026674db8fa9c27beac293405c32b3c` |
 
-No project Dockerfile currently installs OS packages. If that becomes necessary, install only required packages, use `--no-install-recommends`, and remove apt indexes in the same layer. The tradeoff is that digest-pinned images do not pick up patched Debian packages implicitly on every build; patches arrive through reviewed Dependabot Docker digest/tag update PRs instead of unbounded build-time upgrades.
+The backend Dockerfile applies a temporary, targeted `apt-get install --only-upgrade` for the specific packages with fixed high/critical Debian advisories that the digest-pinned base image has not picked up yet (`libpam0g`, `libpam-modules`, `libpam-modules-bin`, `libpam-runtime`, `libzstd1`, `zlib1g`). It uses `--no-install-recommends` and removes apt indexes in the same layer; full `apt-get upgrade` / `dist-upgrade` remain disallowed. Remove this step once a reviewed Dependabot Docker digest/tag update already contains the patched versions. Any other OS packages are patched through those reviewed base-image updates rather than unbounded build-time upgrades.
 
 ## Scanner Policy
 
