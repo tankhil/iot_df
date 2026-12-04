@@ -24,8 +24,8 @@ def test_backend_dockerfile_uses_portable_non_root_user_args() -> None:
     assert "ARG APP_UID=1000" in dockerfile
     assert "ARG APP_GID=1000" in dockerfile
     assert (
-        "FROM python:3.12.13-slim-bookworm@sha256:"
-        "4766d8b510c428e595d74b9cc5bbb2fae8e26316fffb4adc89908d79aacd58a2"
+        "FROM python:3.12.16-slim-bookworm@sha256:"
+        "44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
     ) in dockerfile
     assert "apt-get upgrade" not in dockerfile
     assert "useradd --create-home --uid 1000" not in dockerfile
